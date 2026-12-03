@@ -103,7 +103,7 @@ h1{font-size:clamp(22px,4.4vw,32px);margin:0;font-weight:800;letter-spacing:-.2p
 /* ---------- slut på nivå ---------- */
 #overlay{position:fixed;inset:0;z-index:40;background:var(--papper);display:flex;align-items:center;justify-content:center;padding:20px}
 .ov-inner{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:520px}
-.ov-kotte{width:104px;height:104px}
+.ov-kotte{width:72px;height:72px}
 .ov-stjarnor{display:flex;gap:6px;font-size:0}
 .ov-stjarnor i{width:34px;height:34px;display:block;background:var(--accent);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .ov-stjarnor i.tom{background:#e4dccc}

@@ -58,45 +58,15 @@
     el.ljud.setAttribute('aria-label', S.ljud ? 'Stäng av ljudet' : 'Sätt på ljudet');
   }
 
-  /* ---------------- Kotten som SVG ---------------- */
-  function kottenSVG(cx, cy, r, glad) {
-    var s = '';
-    s += '<g transform="translate(' + cx + ',' + cy + ')">';
-    s += '<ellipse cx="0" cy="' + (r * 0.98) + '" rx="' + (r * 0.62) + '" ry="' + (r * 0.2) + '" fill="rgba(90,70,50,.13)"/>';
-    /* kropp */
-    s += '<ellipse cx="0" cy="0" rx="' + (r * 0.62) + '" ry="' + (r * 0.68) + '" fill="#8a5a3b"/>';
-    for (var rad = -2; rad <= 2; rad++) {
-      var yy = rad * r * 0.24, half = Math.sqrt(Math.max(0, 1 - Math.pow(rad * 0.32, 2))) * r * 0.56;
-      for (var k = -1; k <= 1; k++) {
-        s += '<path d="M' + (k * half * 0.52 - half * 0.2) + ',' + yy + ' q' + (half * 0.2) + ',' + (half * 0.16) + ' ' + (half * 0.4) + ',0" ' +
-             'fill="none" stroke="rgba(255,255,255,.22)" stroke-width="' + (r * 0.035) + '" stroke-linecap="round"/>';
-      }
-    }
-    /* ansikte */
-    var fy = -r * 0.19;
-    s += '<ellipse cx="0" cy="' + fy + '" rx="' + (r * 0.45) + '" ry="' + (r * 0.34) + '" fill="#c89a6d"/>';
-    [-1, 1].forEach(function (sid) {
-      var ex = sid * r * 0.2;
-      s += '<circle cx="' + ex + '" cy="' + (fy - r * 0.06) + '" r="' + (r * 0.13) + '" fill="#fffaf2"/>';
-      s += '<circle cx="' + (ex + sid * r * 0.012) + '" cy="' + (fy - r * 0.02) + '" r="' + (r * 0.068) + '" fill="#2f231a"/>';
-    });
-    if (glad) {
-      s += '<path d="M' + (-r * 0.15) + ',' + (fy + r * 0.1) + ' q' + (r * 0.15) + ',' + (r * 0.2) + ' ' + (r * 0.3) + ',0" fill="none" stroke="#6f4526" stroke-width="' + (r * 0.05) + '" stroke-linecap="round"/>';
-    } else {
-      s += '<path d="M' + (-r * 0.12) + ',' + (fy + r * 0.14) + ' q' + (r * 0.12) + ',' + (r * 0.09) + ' ' + (r * 0.24) + ',0" fill="none" stroke="#6f4526" stroke-width="' + (r * 0.05) + '" stroke-linecap="round"/>';
-    }
-    /* tofs */
-    s += '<ellipse cx="0" cy="' + (-r * 0.72) + '" rx="' + (r * 0.1) + '" ry="' + (r * 0.09) + '" fill="#6f4526"/>';
-    s += '</g>';
-    return s;
+  /* ---------------- Kotten: Skolappar's official pictures (kotten/*.svg) ---------------- */
+  /* on the map: the official picture, centred on (cx, cy), about 2r tall */
+  function kottenSVG(cx, cy, r) {
+    var d = r * 2.3;
+    return '<image href="kotten/hej-utan.svg" x="' + (cx - d / 2) + '" y="' + (cy - d * 0.56) + '" width="' + d + '" height="' + d + '"/>';
   }
 
-  /* kotten som egen bildfil (för startskärm/overlay används png) */
-  function kottenPNG() {
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
-      '<rect width="200" height="200" rx="44" fill="#f1ece1"/>' + kottenSVG(100, 106, 68, true) + '</svg>';
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
+  /* the result screen: a small official Kotten */
+  function kottenPNG() { return 'kotten/jublar.svg'; }
 
   /* ---------------- kartan ---------------- */
   function notIKorg(cx, cy, r) {
