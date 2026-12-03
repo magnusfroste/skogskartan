@@ -1,9 +1,9 @@
-# Inskick – Kotten och skogskartan
+# Inskick – Vandraren och skogskartan
 
 | Fält | Värde |
 |---|---|
-| Titel | Kotten och skogskartan |
-| Kort beskrivning | Kotten har ritat en karta över skogen. En ruta på kartan är tio meter i skogen – räkna rutorna längs vägen och räkna ut hur långt det är fram till nötterna. Fem nivåer: rak väg, ett hörn, fem meter per ruta, hundra meter per ruta, och sist det omvända – avståndet är givet och du väljer den karta som passar. |
+| Titel | Vandraren och skogskartan |
+| Kort beskrivning | Vandraren har ritat en karta över skogen. En ruta på kartan är tio meter i skogen – räkna rutorna längs vägen och räkna ut hur långt det är fram till nötterna. Fem nivåer: rak väg, ett hörn, fem meter per ruta, hundra meter per ruta, och sist det omvända – avståndet är givet och du väljer den karta som passar. |
 | URL | https://skogskartan.shipholm.dev |
 | Ämne / årskurs / typ / enhet | Matte / 3–6 / Spel / Alla enheter |
 | Lgr22 | MA.4-6.3.4 – ”Skala vid förminskning och förstoring samt användning av skala i elevnära situationer.” (+ MA.4-6.3.2 – ”Jämförelse, uppskattning och mätning av längd … samt enhetsbyten i samband med detta.”) |

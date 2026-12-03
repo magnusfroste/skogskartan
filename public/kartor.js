@@ -1,4 +1,4 @@
-/* Kotten och skogskartan – regler och uppgiftsgenerator.
+/* Vandraren och skogskartan – regler och uppgiftsgenerator.
    Ren logik utan DOM, så att verify.mjs kan pröva den utan webbläsare. */
 (function (g) {
   var COLS = 6, ROWS = 4;

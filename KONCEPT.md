@@ -1,7 +1,7 @@
-# Kotten och skogskartan
+# Vandraren och skogskartan
 
 ## Koncept (en sak per app)
-Kotten har ritat en karta över skogen. En ruta på kartan är till exempel tio meter i skogen.
+Vandraren har ritat en karta över skogen. En ruta på kartan är till exempel tio meter i skogen.
 Vägen till nötterna är utritad genom rutorna; barnet räknar rutorna längs vägen och räknar ut
 hur långt det är i verkligheten.
 

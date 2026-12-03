@@ -1,4 +1,4 @@
-/* Kotten och skogskartan – läs skalan, räkna rutorna, räkna ut avståndet.
+/* Vandraren och skogskartan – läs skalan, räkna rutorna, räkna ut avståndet.
    Allt ritas i kod (SVG), ingen bildfil, ingen tredjepartsförfrågan utom kotten.js. */
 (function () {
   'use strict';
@@ -58,14 +58,16 @@
     el.ljud.setAttribute('aria-label', S.ljud ? 'Stäng av ljudet' : 'Sätt på ljudet');
   }
 
-  /* ---------------- Kotten: Skolappar's official pictures (kotten/*.svg) ---------------- */
-  /* on the map: the official picture, centred on (cx, cy), about 2r tall */
-  function kottenSVG(cx, cy, r) {
-    var d = r * 2.3;
-    return '<image href="kotten/hej-utan.svg" x="' + (cx - d / 2) + '" y="' + (cy - d * 0.56) + '" width="' + d + '" height="' + d + '"/>';
+  /* ---------------- the hiker (bilder/vandrare.svg, drawn with Shipholm's draw) ---------------- */
+  /* on the map: centred on (cx, cy), about 2.5r tall */
+  function vandrareSVG(cx, cy, r, vanster) {
+    /* the hiker faces right; vanster = the path goes left first, so mirror him */
+    var d = r * 2.5;
+    var bild = '<image href="bilder/vandrare.svg" x="' + (cx - d / 2) + '" y="' + (cy - d * 0.56) + '" width="' + d + '" height="' + d + '"/>';
+    return vanster ? '<g transform="translate(' + (2 * cx) + ',0) scale(-1,1)">' + bild + '</g>' : bild;
   }
 
-  /* the result screen: a small official Kotten */
+  /* the result screen: a small official Kotten (years 4–6: jublar.svg only) */
   function kottenPNG() { return 'kotten/jublar.svg'; }
 
   /* ---------------- kartan ---------------- */
@@ -122,7 +124,8 @@
       v += notIKorg(sist.x * CELL + CELL / 2, sist.y * CELL + CELL / 2 - CELL * 0.04, CELL * 0.19);
 
       var forsta = celler[0];
-      v += kottenSVG(forsta.x * CELL + CELL / 2, forsta.y * CELL + CELL / 2 + CELL * 0.02, CELL * 0.28, true);
+      v += vandrareSVG(forsta.x * CELL + CELL / 2, forsta.y * CELL + CELL / 2 + CELL * 0.02, CELL * 0.28,
+        celler.length > 1 && celler[1].x < forsta.x);
 
       if (opts.rakna) {
         celler.forEach(function (c, idx) {
