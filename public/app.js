@@ -47,9 +47,9 @@
   }
   var senasteTal = 0;
   function sag(text) {
-          try { if (window.__rost && window.__rost(text, true)) return; } catch (e) { }
     if (!S.ljud) return;
-        console.warn('saknar mp3:', text);
+    try { if (window.__rost && window.__rost(text, true)) return; } catch (e) { }
+    console.warn('saknar mp3:', text);
   }
   function ritaLjudikon() {
     el.ljudikon.innerHTML = S.ljud
