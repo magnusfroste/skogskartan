@@ -87,6 +87,9 @@ h1{font-size:clamp(22px,4.4vw,32px);margin:0;font-weight:800;letter-spacing:-.2p
 .svar-knapp.andar{animation:andar 1.1s ease-in-out infinite}
 @keyframes andar{0%,100%{transform:scale(1)}50%{transform:scale(1.045);box-shadow:0 3px 0 var(--kant),0 0 0 8px rgba(224,161,58,.3)}}
 
+.nastarad{display:flex;justify-content:center}
+.nastarad .knapp{min-width:min(320px,80vw)}
+
 /* kartkort (nivå 5) */
 .kortknapp{
   border:0;background:transparent;padding:0;cursor:pointer;flex:1 1 0;min-width:0;max-width:340px;
@@ -120,6 +123,8 @@ h1{font-size:clamp(22px,4.4vw,32px);margin:0;font-weight:800;letter-spacing:-.2p
   .hud{grid-area:hud}
   .fraga{grid-area:fraga;justify-content:flex-start}
   .brada{grid-area:brada}
+  .nastarad{grid-column:2}
+  .nastarad .knapp{min-width:0;width:100%}
   .svar{grid-area:svar;grid-template-columns:1fr;grid-auto-rows:1fr;align-content:stretch}
   .svar.kort-svar{grid-template-columns:1fr}
   .brada.kort-lage{flex-direction:column}

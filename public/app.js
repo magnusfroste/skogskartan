@@ -157,6 +157,7 @@
     var niva = K.NIVAAER[S.niva];
     S.fraga++;
     S.antalFel = 0; S.last = false; S.raknat = false;
+    $('nastarad').hidden = true;
     if (S.hind) { clearTimeout(S.hind); S.hind = null; }
     S.fragaData = K.skapaFraga(S.niva);
     var fd = S.fragaData;
@@ -230,7 +231,7 @@
         ? 'Rätt! ' + fd.kort[ratt].rutor + ' rutor × ' + fd.skala + ' m = ' + fd.avstånd + ' m'
         : 'Rätt! ' + fd.rutor + ' rutor × ' + fd.skala + ' m = ' + fd.rätt + ' m';
       if (!arKort) { S.raknat = true; ritaBrada(); }
-      setTimeout(nasta, 1300);
+      visaNasta();
     } else {
       S.antalFel++;
       denna.classList.add('fel');
@@ -241,6 +242,12 @@
       }
       if (S.antalFel >= 2) visaRakning(arKort);
     }
+  }
+
+  /* Nästa: rösten får läsa klart uträkningen tills eleven trycker. Ingen klocka går vidare. */
+  function visaNasta() {
+    $('nastarad').hidden = false;
+    $('nasta').scrollIntoView({ block: 'nearest' });
   }
 
   /* efter två försök: appen räknar rutorna tillsammans med barnet */
@@ -332,6 +339,7 @@
   }
 
   $('spela').addEventListener('click', function () { ljud(); starta(); });
+  $('nasta').addEventListener('click', function () { if (S.last && !$('nastarad').hidden) nasta(); });
   el.ovNasta.addEventListener('click', function () {
     el.overlay.hidden = true; S.klar = false;
     ritaNiva(); ritaStjarnor();
